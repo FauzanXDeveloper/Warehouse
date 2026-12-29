@@ -7,12 +7,41 @@ Browser-only SQL query editor (Retail Credit Risk), deployed to
 ## First run (no database is bundled — by design)
 
 1. `CREATE DATABASE demo;` then `USE demo;`
-2. **↑ Load Data** → pick a CSV / TSV / JSON / SQL / Excel / SQLite
-   `.db` file from your PC (stays in the browser).
+2. **Load Data** → pick a CSV / TSV / JSON / SQL / Excel / SQLite `.db` file from your PC (stays in the browser).
+   Files open in the Power Query-style transform editor first; nothing lands in the database until **Close & Apply**.
 3. `SELECT * FROM your_table LIMIT 100;`
 
 History, saved queries, notebooks, charts, settings and editor tabs
-persist in the browser via `localStorage`.
+persist in the browser via `localStorage`; databases autosave to IndexedDB.
+
+## Features
+
+- **SQL editor**: Monaco with tabs, Run / Stop, row-limit toggle (uses *Settings → Default Row Limit*),
+  Format SQL (also used by *Auto-format on save*), Explain (`EXPLAIN QUERY PLAN`) and Analyze.
+- **SQL engine**: SQLite compiled to WASM via `sql.js`, with MySQL / T-SQL / Oracle compatibility shims.
+- **Results**: paged grid, column & row search, per-column sorting across all result rows,
+  multi-statement and multi-result-set tabs (including partial results when one statement fails),
+  CSV / JSON / TSV / Excel export and copy.
+- **Error reporting**: friendly SQLite errors with suggested fixes, approximate line/column hint,
+  per-statement error list in Messages and partial results kept visible.
+- **Load Data / Transform**: CSV, TSV, JSON, Excel, SQL scripts and SQLite files; type inference;
+  staged transform steps (filter, group-by, split, dedupe, safe custom-column formulas, …).
+  Files over 50 MB ask for confirmation before parsing.
+- **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
+  saved chart snapshots store the first 200 rows).
+- **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically
+  when the app is opened and every minute while it stays open. Jobs can be run on demand with a preview and
+  CSV / JSON / TSV download. **Email delivery is not available in this static build** — email fields are metadata only.
+- **Workspace backup**: *Settings → Workspace Backup* exports and imports saved queries, history, notebooks,
+  charts, settings and schedules as JSON (database files are not included).
+
+## Static-mode limits
+
+- There is no backend in this repository: `/api/*` features (server databases, remote scheduler, SMTP email)
+  are not available. Local SQLite databases run entirely in the browser.
+- Database credentials are kept in memory for the current session only and are no longer written to
+  `localStorage`. Reconnect server databases after a reload if you run a backend.
+- Login accounts are local to the browser (cosmetic access control, not server-side security).
 
 ## Repo layout
 
