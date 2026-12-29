@@ -43,6 +43,11 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
 - **Load Data / Transform**: CSV, TSV, JSON, Excel, SQL scripts and SQLite files; type inference;
   staged transform steps (filter, group-by, split, dedupe, safe custom-column formulas, …).
   Files over 50 MB ask for confirmation before parsing.
+  Right-click any table in the sidebar → **Transform** to open it in the Transform editor.
+  The **Append** step combines rows from another table in any database (choose database + table, columns
+  match by name, new columns are added and missing values become `NULL`); appended sources are reloaded when a
+  saved recipe is opened. The Transform workspace and Settings use a cleaner OpenCode-style layout with
+  minimal helper text.
 - **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
   saved chart snapshots store the first 200 rows).
 - **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically
