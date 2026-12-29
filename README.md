@@ -9,6 +9,7 @@ Browser-only SQL query editor (Retail Credit Risk), deployed to
 1. `CREATE DATABASE demo;` then `USE demo;`
 2. **Load Data** → pick a CSV / TSV / JSON / SQL / Excel / SQLite `.db` file from your PC (stays in the browser).
    Files open in the Power Query-style transform editor first; nothing lands in the database until **Close & Apply**.
+   If you chose a workspace folder at registration, resulting databases/tables are synced there automatically.
 3. `SELECT * FROM your_table LIMIT 100;`
 
 History, saved queries, notebooks, charts, settings and editor tabs
@@ -18,7 +19,22 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
 
 - **SQL editor**: Monaco with tabs, Run / Stop, row-limit toggle (uses *Settings → Default Row Limit*),
   Format SQL (also used by *Auto-format on save*), Explain (`EXPLAIN QUERY PLAN`) and Analyze.
+  **Alias-aware autocomplete**: after `alias.` or `table.` only that table's columns are suggested;
+  unqualified column suggestions are limited to tables referenced in `FROM` / `JOIN`; `FROM ` suggests tables,
+  and `database.` suggests tables in that database.
 - **SQL engine**: SQLite compiled to WASM via `sql.js`, with MySQL / T-SQL / Oracle compatibility shims.
+- **SQLite type names**: types are shown and offered as `INTEGER`, `REAL`, `NUMERIC`, `TEXT`, `BLOB`,
+  `BOOLEAN`, `DATE` in Transform and `DESCRIBE` / metadata views. Common SQL aliases (`INT`, `VARCHAR(n)`,
+  `CHAR(n)`, `DECIMAL(p,s)`, `FLOAT`, `DOUBLE`, `STRING`, …) are accepted in `CREATE TABLE` and normalized to
+  their SQLite affinity (`INTEGER`, `TEXT`, `NUMERIC`, `REAL`).
+- **Workspace folder**: right after registration you can choose a local folder (Chrome / Edge desktop,
+  File System Access API). Databases you create or import are written there as `<database>.db` files,
+  auto-synced with browser autosave (about every 30 s after changes, immediately after Load Data / Transform),
+  and restored from that folder on reload when permission is granted. Manage it in
+  *Settings → Workspace Folder* (Sync now, Reconnect, Change, Disconnect). If the browser needs permission
+  again after a restart, click **Reconnect**. Without a folder, databases stay in browser storage (IndexedDB).
+- **Theme**: modern OpenCode-inspired light/dark palette with rounded cards, refined tables and a redesigned
+  settings window.
 - **Results**: paged grid, column & row search, per-column sorting across all result rows,
   multi-statement and multi-result-set tabs (including partial results when one statement fails),
   CSV / JSON / TSV / Excel export and copy.
