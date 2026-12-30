@@ -62,8 +62,12 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
   **Fill up** fills empty cells from below. Auto-detect and Advanced JSON tools appear in the step bar when
   **Change column type** is selected. Load Data no longer shows a separate “Connect a folder” button — use the
   workspace folder chosen at registration or in Settings.
-- **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
-  saved chart snapshots store the first 200 rows).
+- **Charts**: 12 Recharts types with aggregations, Excel-style formatting and PNG/SVG export (input capped at
+  20,000 rows; saved chart snapshots store the first 200 rows). New charts pick the first numeric column as the
+  measure by default (named after the column), use theme-aware readable axis/title/legend colors for light and
+  dark mode, start bar/histogram axes at zero, and support chart-level number formats (auto/compact/number/
+  currency/percent/integer), Y-axis min/max bounds, working data-label positions, colorblind-safe and modern
+  palette presets, and named quick layouts. Exports use the current theme’s colors/background.
 - **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically
   when the app is opened and every minute while it stays open. Jobs can be run on demand with a preview and
   CSV / JSON / TSV download. **Email delivery is not available in this static build** — email fields are metadata only.
