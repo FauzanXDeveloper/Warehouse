@@ -30,11 +30,14 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
 - **Workspace folder**: right after registration you can choose a local folder (Chrome / Edge desktop,
   File System Access API). Databases you create or import are written there as `<database>.db` files,
   auto-synced with browser autosave (about every 30 s after changes, immediately after Load Data / Transform),
-  and restored from that folder on reload when permission is granted. Manage it in
-  *Settings → Workspace Folder* (Sync now, Reconnect, Change, Disconnect). If the browser needs permission
-  again after a restart, click **Reconnect**. Without a folder, databases stay in browser storage (IndexedDB).
-- **Theme**: modern OpenCode-inspired light/dark palette with rounded cards, refined tables and a redesigned
-  settings window.
+  and restored from that folder on reload when permission is granted. Saved **queries** (`queries/<name>.sql`),
+  **charts** (`charts/<name>.json`) and **notebooks** (`notebooks/<name>.json`) are written to the same
+  workspace folder whenever you save, rename or delete them (built-in system notebooks are skipped).
+  Manage it in *Settings → Workspace Folder* (Sync now, Reconnect, Change, Disconnect). If the browser needs
+  permission again after a restart, click **Reconnect**. Without a folder, databases stay in browser storage
+  (IndexedDB).
+- **Theme**: light mode uses the modern OpenCode-inspired palette; dark mode keeps the original classic
+  dark theme. Settings uses the redesigned card layout with minimal helper text.
 - **Results**: paged grid, column & row search, per-column sorting across all result rows,
   multi-statement and multi-result-set tabs (including partial results when one statement fails),
   CSV / JSON / TSV / Excel export and copy.
@@ -47,7 +50,8 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
   The **Append** step combines rows from another table in any database (choose database + table, columns
   match by name, new columns are added and missing values become `NULL`); appended sources are reloaded when a
   saved recipe is opened. The Transform workspace and Settings use a cleaner OpenCode-style layout with
-  minimal helper text.
+  minimal helper text. The Transform window can be dragged by its title bar (double-click the title bar to
+  re-center it).
 - **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
   saved chart snapshots store the first 200 rows).
 - **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically
