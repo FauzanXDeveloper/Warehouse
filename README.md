@@ -55,10 +55,13 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
   match by name, new columns are added and missing values become `NULL`); appended sources are reloaded when a
   saved recipe is opened. The Transform workspace and Settings use a cleaner OpenCode-style layout with
   minimal helper text. The Transform window can be dragged by its title bar (double-click the title bar to
-  re-center it). The step builder bar is fixed-height with a scrollable parameter strip so the Add button stays
-  in place; type tools (Auto-detect, Advanced JSON) appear in the step bar when **Change column type** is
-  selected. Load Data no longer shows a separate “Connect a folder” button — use the workspace folder chosen at
-  registration or in Settings.
+  re-center it). The step builder is a stable fixed-height layout: controls shrink to fit their area so the
+  Add button stays pinned on the right without overlapping parameters. Multi-column operations
+  (Keep/Remove columns, Remove duplicates, Unpivot) open a centered searchable column-picker dialog with
+  Select all/Select none. **Unpivot columns** produces Attribute/Value rows (with an Exclude null values option);
+  **Fill up** fills empty cells from below. Auto-detect and Advanced JSON tools appear in the step bar when
+  **Change column type** is selected. Load Data no longer shows a separate “Connect a folder” button — use the
+  workspace folder chosen at registration or in Settings.
 - **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
   saved chart snapshots store the first 200 rows).
 - **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically
