@@ -20,13 +20,17 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
 - **SQL editor**: Monaco with tabs, Run / Stop, row-limit toggle (uses *Settings → Default Row Limit*),
   Format SQL (also used by *Auto-format on save*), Explain (`EXPLAIN QUERY PLAN`) and Analyze.
   **Alias-aware autocomplete**: after `alias.` or `table.` only that table's columns are suggested;
-  unqualified column suggestions are limited to tables referenced in `FROM` / `JOIN`; `FROM ` suggests tables,
-  and `database.` suggests tables in that database.
+  unqualified column suggestions are limited to tables referenced in `FROM` / `JOIN`; `FROM ` suggests tables
+  as `database.table` (for example `mydatabase.credit`), and `database.` suggests tables in that database
+  replacing the prefix with the full `database.table` reference.
 - **SQL engine**: SQLite compiled to WASM via `sql.js`, with MySQL / T-SQL / Oracle compatibility shims.
 - **SQLite type names**: types are shown and offered as `INTEGER`, `REAL`, `NUMERIC`, `TEXT`, `BLOB`,
   `BOOLEAN`, `DATE` in Transform and `DESCRIBE` / metadata views. Common SQL aliases (`INT`, `VARCHAR(n)`,
   `CHAR(n)`, `DECIMAL(p,s)`, `FLOAT`, `DOUBLE`, `STRING`, …) are accepted in `CREATE TABLE` and normalized to
-  their SQLite affinity (`INTEGER`, `TEXT`, `NUMERIC`, `REAL`).
+  their SQLite affinity (`INTEGER`, `TEXT`, `NUMERIC`, `REAL`). `DATE` columns are normalized on import/load:
+  Excel serial numbers (e.g. `45292`) and common date strings are stored as ISO text (`YYYY-MM-DD`), so they
+  no longer come back as Excel numbers when queried. Creating a database connects it automatically — no
+  username/password prompt.
 - **Workspace folder**: right after registration you can choose a local folder (Chrome / Edge desktop,
   File System Access API). Databases you create or import are written there as `<database>.db` files,
   auto-synced with browser autosave (about every 30 s after changes, immediately after Load Data / Transform),
@@ -51,7 +55,10 @@ persist in the browser via `localStorage`; databases autosave to IndexedDB.
   match by name, new columns are added and missing values become `NULL`); appended sources are reloaded when a
   saved recipe is opened. The Transform workspace and Settings use a cleaner OpenCode-style layout with
   minimal helper text. The Transform window can be dragged by its title bar (double-click the title bar to
-  re-center it).
+  re-center it). The step builder bar is fixed-height with a scrollable parameter strip so the Add button stays
+  in place; type tools (Auto-detect, Advanced JSON) appear in the step bar when **Change column type** is
+  selected. Load Data no longer shows a separate “Connect a folder” button — use the workspace folder chosen at
+  registration or in Settings.
 - **Charts**: 12 Recharts types with aggregations, formatting and PNG/SVG export (input capped at 20,000 rows;
   saved chart snapshots store the first 200 rows).
 - **Scheduled queries (local mode)**: schedules are stored in the browser and due jobs run automatically

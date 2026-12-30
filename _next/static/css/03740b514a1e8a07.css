@@ -135,3 +135,19 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus, sele
 
 .pq-header { cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
 .pq-header:active { cursor: grabbing; }
+
+
+/* Builder static layout */
+.pq-builder { display: grid !important; grid-template-columns: 210px minmax(0, 1fr) auto auto !important; align-items: end !important; column-gap: 10px !important; row-gap: 0 !important; height: 88px !important; min-height: 88px !important; max-height: 88px !important; overflow: hidden !important; padding: 10px 16px 12px !important; flex-wrap: nowrap !important; }
+.pq-builder > div:first-child { grid-column: 1; width: 100% !important; min-width: 0 !important; }
+.pq-params { grid-column: 2; display: flex !important; gap: 10px !important; align-items: flex-end !important; min-width: 0 !important; height: 64px; overflow-x: auto !important; overflow-y: hidden !important; padding: 0 2px 2px !important; }
+.pq-params > div { flex: 0 0 auto !important; }
+.pq-params > div[style*="max-width: 340px"] { max-width: 250px !important; flex-wrap: nowrap !important; overflow-x: auto !important; height: 36px; align-self: flex-end !important; padding-bottom: 2px; }
+.pq-params::-webkit-scrollbar { height: 4px; }
+.pq-builder label { display: block !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pq-builder select, .pq-builder input { height: 36px !important; width: 100% !important; box-sizing: border-box !important; background: var(--bg-panel) !important; }
+.pq-add { grid-column: 3 !important; margin-left: 0 !important; height: 36px !important; padding: 0 18px !important; align-self: end !important; white-space: nowrap; }
+.pq-cancel-step { grid-column: 4 !important; height: 36px !important; padding: 0 14px !important; align-self: end !important; white-space: nowrap; }
+.pq-type-tools { display: flex !important; gap: 6px; align-items: center; align-self: flex-end !important; height: 36px; flex: 0 0 auto !important; }
+.pq-type-tools button { height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-secondary); font-size: 11px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.pq-type-tools button:hover { background: var(--bg-hover); color: var(--text-primary); }
